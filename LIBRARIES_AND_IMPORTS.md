@@ -16,7 +16,6 @@ Python's standard library modules do not belong in that file.
 | `joblib` | `joblib` | Saves each fitted model pipeline and the selected `best_model.joblib`. |
 | `xgboost` | `xgboost` | Optional XGBoost classifier; imported only when the package can be loaded. |
 | `lightgbm` | `lightgbm` | Optional LightGBM classifier; imported only when the package can be loaded. |
-| `catboost` | `catboost` | Optional CatBoost classifier; imported only when the package can be loaded. |
 
 ### Scikit-learn components in use
 
@@ -77,7 +76,7 @@ tests. It omits `__init__.py` files, which do not import additional packages.
 | `src/pipelines/data_pipeline.py` | `pandas`; loader; cleaning/saving functions; logger. |
 | `src/pipelines/training_pipeline.py` | `typing.Any`; `pandas`; `train_test_split`; EDA and model-training functions; logger. |
 | `src/pipelines/eda_pipeline.py` | `json`; `pathlib.Path`; Matplotlib; `pandas`; feature constants; validation exception and logger. |
-| `src/models.py` | `dataclass`, `find_spec`, `Any`; scikit-learn classifier classes; optional XGBoost, LightGBM, and CatBoost classifier imports. |
+| `src/models.py` | `dataclass`, `find_spec`, `Any`; scikit-learn classifier classes; optional XGBoost and LightGBM classifier imports. |
 | `src/train.py` | `json`, `time`, `Path`, `copy2`, `Any`; Matplotlib, NumPy, pandas; SMOTE and imbalanced-learn `Pipeline`; `joblib.dump`; scikit-learn preprocessing, search, and metric functions; project config, model specs, exceptions, and logger. |
 | `src/utils/logger.py` | `logging`, `RotatingFileHandler`, `datetime`, `Path`; log paths from project config. |
 | `src/utils/exceptions.py` | No imports; defines project-specific exception classes. |
@@ -94,7 +93,7 @@ tests. It omits `__init__.py` files, which do not import additional packages.
 - `from sklearn.pipeline import Pipeline as SklearnPipeline` distinguishes
   scikit-learn's preprocessing pipeline from `imblearn.pipeline.Pipeline`,
   which supports the SMOTE step.
-- XGBoost, LightGBM, and CatBoost are imported inside `build_model_specs`.
+- XGBoost and LightGBM are imported inside `build_model_specs`.
   This is intentional: if an optional package is unavailable or cannot load
   its native library, the other classifiers can still run.
 
@@ -108,8 +107,6 @@ python -c "import pandas, numpy, matplotlib, sklearn, imblearn, joblib; print('c
 ```
 
 Use the same `python` command for installation and execution so packages do
-not end up in a different interpreter. CatBoost was installed in the current
-environment but its native DLL was blocked by Windows Application Control.
-That is an operating-system policy issue, not a missing Python import; use an
-approved environment where CatBoost is permitted, or continue with the other
-available models.
+not end up in a different interpreter. CatBoost is intentionally excluded
+from the model candidates and dependencies because its native DLL is blocked
+by Windows Application Control in the environment used for this project.

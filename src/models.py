@@ -73,7 +73,6 @@ def build_model_specs(random_state: int = 42) -> list[ModelSpec]:
     optional_specs = (
         ("xgboost", "XGBoost"),
         ("lightgbm", "LightGBM"),
-        ("catboost", "CatBoost"),
     )
     for module_name, display_name in optional_specs:
         if find_spec(module_name) is None:
@@ -91,7 +90,7 @@ def build_model_specs(random_state: int = 42) -> list[ModelSpec]:
                     tree_method="hist",
                 )
                 parameters = {"model__max_depth": [3, 5]}
-            elif module_name == "lightgbm":
+            else:
                 from lightgbm import LGBMClassifier
 
                 estimator = LGBMClassifier(
@@ -102,18 +101,6 @@ def build_model_specs(random_state: int = 42) -> list[ModelSpec]:
                     verbosity=-1,
                 )
                 parameters = {"model__num_leaves": [15, 31]}
-            else:
-                from catboost import CatBoostClassifier
-
-                estimator = CatBoostClassifier(
-                    auto_class_weights="Balanced",
-                    allow_writing_files=False,
-                    iterations=100,
-                    random_seed=random_state,
-                    thread_count=1,
-                    verbose=False,
-                )
-                parameters = {"model__depth": [4, 6]}
         except (ImportError, OSError) as exc:
             OPTIONAL_MODEL_ERRORS[module_name] = (
                 f"Installed package could not be imported: {type(exc).__name__}: {exc}"

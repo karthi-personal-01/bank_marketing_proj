@@ -57,11 +57,9 @@ For package roles and the imports used in each Python module, see
 
 ## Current run results
 
-On the current 41,188-row dataset, ten models completed. CatBoost was skipped
-because Windows Application Control blocked its native DLL (details below).
-The ten completed models were Logistic Regression, Decision Tree, Random
-Forest, K-Nearest Neighbors, Linear SVM, Naive Bayes, Gradient Boosting,
-AdaBoost, XGBoost, and LightGBM.
+On the current 41,188-row dataset, ten models completed: Logistic Regression,
+Decision Tree, Random Forest, K-Nearest Neighbors, Linear SVM, Naive Bayes,
+Gradient Boosting, AdaBoost, XGBoost, and LightGBM.
 The selected model was **Gradient Boosting**:
 
 | Metric | Result |
@@ -142,15 +140,6 @@ probabilities = model.predict_proba(new_customers)[:, 1]
 
 The example values illustrate the input shape; replace them with a real
 customer record for every required predictor column.
-
-## Known environment issue
-
-CatBoost is listed in `requirements.txt` and installed in the environment used
-for this run, but Windows Application Control blocked loading its `_catboost`
-DLL. Reinstalling the Python package may not resolve a machine policy block.
-The training program logs the reason and continues with the other available
-models. To train CatBoost, use an administrator-approved Python environment
-where its native package is permitted, then rerun `python main.py`.
 
 See [PROJECT_GUIDE.md](./PROJECT_GUIDE.md) for other common errors, safe
 customization points, and how the modules connect.

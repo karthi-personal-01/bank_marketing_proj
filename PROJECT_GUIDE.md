@@ -182,7 +182,9 @@ paths in pipeline functions.
 Ten models completed on the checked-in Bank Marketing CSV. Gradient Boosting
 was selected by 3-fold CV F1 (0.4809) and achieved test F1 0.5181. It also had
 the highest test F1 in this run. LightGBM had the highest test ROC-AUC (0.8118)
-and recall (0.6519). The full comparison is in
+and recall (0.6519). CatBoost is not included in the candidate models because
+its native DLL is blocked by Windows Application Control in this environment.
+The full comparison is in
 `results/model_comparison.csv`.
 
 These scores are one reproducible experiment, not a guarantee of future
@@ -190,17 +192,6 @@ performance. In particular, the dataset is imbalanced, and the test F1 is
 specific to the fixed split and threshold used by each classifier.
 
 ## Problems found and how to address them
-
-### CatBoost cannot load its native DLL on this Windows machine
-
-**Observed:** CatBoost is installed, but importing `_catboost` fails because
-Windows Application Control blocks the DLL. The model runner records this
-under `results/failed_models.json` and continues with the other models.
-
-**What to do:** Use a Python environment/machine where the native CatBoost
-package is permitted by your administrator, install the project requirements
-there, and rerun. Reinstalling CatBoost alone may not fix an operating-system
-policy block. Do not bypass the machine's application-control policy.
 
 ### Python says `No module named src`
 

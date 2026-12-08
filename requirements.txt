@@ -7,7 +7,6 @@ scikit-learn
 imbalanced-learn
 xgboost
 lightgbm
-catboost
 joblib
 pytest
 jupyter

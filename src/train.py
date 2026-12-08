@@ -323,7 +323,6 @@ def run_training(
     for module_name, display_name in (
         ("xgboost", "XGBoost"),
         ("lightgbm", "LightGBM"),
-        ("catboost", "CatBoost"),
     ):
         if module_name not in installed:
             reason = OPTIONAL_MODEL_ERRORS.get(module_name, "Optional package unavailable.")
