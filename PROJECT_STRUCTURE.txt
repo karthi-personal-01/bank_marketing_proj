@@ -1,0 +1,40 @@
+bank_marketing_ml_project/
+|-- main.py                           # Calls data, EDA, and training pipelines
+|-- README.md                         # Quick start and results summary
+|-- PROJECT_GUIDE.md                  # Detailed flow, analogy, and troubleshooting
+|-- LIBRARIES_AND_IMPORTS.md          # Third-party libraries and Python imports
+|-- PROJECT_STRUCTURE.txt             # This tree
+|-- requirements.txt
+|-- data/
+|   |-- raw/
+|   |   `-- bank.csv
+|   `-- processed/
+|       `-- bank_clean.csv
+|-- src/
+|   |-- pipelines/
+|   |   |-- data_pipeline.py          # Load, validate, clean, save
+|   |   |-- eda_pipeline.py           # Training-only EDA and charts
+|   |   `-- training_pipeline.py      # Stratified split, EDA, model run
+|   |-- config.py                     # Paths, schema, target, feature lists
+|   |-- data_loader.py                # Read and validate input CSV
+|   |-- preprocessing.py              # Clean data; remove duration leakage
+|   |-- models.py                     # Classifiers and parameter grids
+|   |-- train.py                      # CV search, evaluation, model saving
+|   |-- utils/
+|   |   |-- exceptions.py
+|   |   `-- logger.py
+|   `-- api/                          # Not used by current training workflow
+|-- tests/
+|   |-- test_preprocessing.py
+|   `-- test_training.py
+|-- artifacts/                        # Fitted model pipelines
+|   `-- best_model.joblib
+|-- results/
+|   |-- eda/                          # Training-only EDA outputs
+|   |-- model_comparison.csv
+|   |-- best_model_summary.json
+|   `-- per-model metrics, reports, and plots
+`-- logs/
+    |-- training.log
+    |-- error.log
+    `-- run_history/
