@@ -1,0 +1,41 @@
+bank_marketing_ml_project/
+|-- .github/
+|   `-- workflows/
+|       `-- ci.yml
+|-- artifacts/
+|-- data/
+|   |-- processed/
+|   |   `-- bank_clean.csv
+|   `-- raw/
+|       `-- bank.csv
+|-- deployment/
+|   `-- nginx.conf
+|-- logs/
+|   `-- errors.log
+|-- notebooks/
+|   `-- data.ipynb
+|-- src/
+|   |-- api/
+|   |   |-- __init__.py
+|   |   `-- app.py
+|   |-- utils/
+|   |   |-- __init__.py
+|   |   |-- exceptions.py
+|   |   `-- logger.py
+|   |-- __init__.py
+|   |-- config.py
+|   |-- data_loader.py
+|   |-- models.py
+|   |-- preprocessing.py
+|   `-- train.py
+|-- tests/
+|   `-- test_preprocessing.py
+|-- .env.example
+|-- .gitignore
+|-- docker-compose.yml
+|-- Dockerfile
+|-- main.py
+|-- PROJECT_STRUCTURE.txt
+|-- README.md
+|-- requirements.txt
+`-- streamlit_app.py
