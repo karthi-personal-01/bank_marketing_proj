@@ -1,158 +1,48 @@
-<<<<<<< HEAD
-# ==============================
+ml/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Python environment
+ml/
+.venv/
+venv/
+env/
+
 # Python cache
-# ==============================
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-
-# ==============================
-# Virtual environments
-# ==============================
-venv/
-.venv/
-env/
-ENV/
-.ml/
-
-# ==============================
-# Jupyter Notebook
-# ==============================
+.pytest_cache/
 .ipynb_checkpoints/
 
-# ==============================
-# IDE
-# ==============================
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# ==============================
-# Environment variables / Secrets
-# ==============================
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-*.pem
-*.key
 
-# ==============================
-# Logs
-# ==============================
-logs/*.log
-logs/run_history/*
-!logs/README.md
-
-# ==============================
-# Machine Learning Artifacts
-# ==============================
-artifacts/*
-!artifacts/README.md
-
-*.pkl
-*.pickle
-*.joblib
-*.h5
-*.onnx
-
-# ==============================
-# Dataset files
-# ==============================
-data/raw/*
-data/processed/*
-
-!data/raw/README.md
-!data/processed/README.md
-
-# ==============================
-# Generated Results
-# ==============================
-results/eda/*
-results/best_model_summary.json
-results/failed_models.json
-results/model_comparison.csv
-
-# Ignore generated evaluation reports
-results/**/*.png
-results/**/*.jpg
-results/**/*.pdf
-results/**/*.json
-results/**/*.csv
-
-!results/README.md
-
-# ==============================
-# Testing
-# ==============================
-.pytest_cache/
-.coverage
-htmlcov/
-
-# ==============================
-# Python packaging
-# ==============================
-build/
-dist/
-*.egg-info/
-
-# ==============================
-# Temporary files
-# ==============================
-*.tmp
-*.bak
-*.old
-*.log
-.DS_Store
-Thumbs.db
-desktop.ini
-*.stackdump
-=======
-ml/
-.venv/
-venv/
-__pycache__/
-*.pyc
-.env
-.ipynb_checkpoints/
-.pytest_cache/
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Virtual environments
-.venv/
-venv/
-env/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Environment variables
-.env
-.env.*
-
-# Testing
-.pytest_cache/
-
-# Logs
-*.log
-
-# IDE
+# VS Code
 .vscode/
 .idea/
 
-# OS
+# Logs
+*.log
+logs/
+
+# Generated ML files
+artifacts/
+results/
+*.pkl
+*.joblib
+*.model
+
+# Temporary files
+*.tmp
+*.bak
 .DS_Store
 Thumbs.db
-
-# Model temporary files
-*.tmp
-
-ml/
-__pycache__/
-*.pyc
-.env
-.ipynb_checkpoints/
->>>>>>> f0cddb613080e829379333f7bbf783c8f96f0cd6
+/ml/
